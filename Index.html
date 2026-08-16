@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="da">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+<title>Squishy Byttebord</title>
+<style>
+:root{--ink:#4b2b21;--cream:#fff8e9;--wood:#eeb173;--brown:#9a5d33;--green:#20b958;--blue:#20a9ed;--red:#f44950;}
+*{box-sizing:border-box} body{margin:0;font-family:ui-rounded,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);background:linear-gradient(90deg,#cb874c 0 3%,#f6c17d 3% 6%,#e4a263 6% 9%,#facf91 9% 12%,#e7a565 12% 15%,#f7c282 15% 18%,#d99152 18% 21%,#f5be7d 21% 24%,#e6a363 24% 27%,#f8cb8c 27% 30%,#dd9858 30% 33%,#f5c080 33% 36%,#e6a15f 36% 39%,#f8ca89 39% 42%,#df9959 42% 45%,#f2ba78 45% 48%,#dda05e 48% 51%,#f9cd8e 51% 54%,#e7a463 54% 57%,#f6bf7e 57% 60%,#df9959 60% 63%,#f8ca89 63% 66%,#e6a15f 66% 69%,#f5c080 69% 72%,#d99152 72% 75%,#f7c282 75% 78%,#e4a263 78% 81%,#facf91 81% 84%,#e7a565 84% 87%,#f6c17d 87% 90%,#cb874c 90% 100%);min-height:100vh;padding:18px}
+.app{max-width:720px;margin:auto}.top{display:flex;justify-content:space-between;align-items:center;color:#fff;text-shadow:0 2px 0 #80502d;margin:2px 4px 14px}.title{font-size:clamp(24px,5vw,36px);font-weight:900;letter-spacing:.3px}.coins{background:#8d542e;border:3px solid #754323;color:#fff;border-radius:999px;padding:7px 13px;font-weight:900;font-size:18px;box-shadow:0 3px 0 #6b3e22}.board{background:linear-gradient(135deg,#fffdf7,#eef8ff);border:5px solid white;border-radius:32px;box-shadow:0 12px 0 rgba(99,58,33,.25),0 20px 35px rgba(77,40,17,.2);padding:18px;min-height:670px}.status{text-align:center;font-weight:900;font-size:18px;min-height:28px;color:#865231}.trade{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin:8px 0}.side{border-radius:22px;padding:12px;background:rgba(255,255,255,.72);border:2px dashed #d7e3ee}.side h2{font-size:17px;margin:0 0 9px;text-align:center}.offer{min-height:205px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-content:start;gap:10px}.item{border:0;border-radius:17px;background:#fff;padding:8px 5px;box-shadow:0 4px 0 #d2d9e0;cursor:pointer;transition:transform .15s,filter .15s;position:relative;color:var(--ink);font:inherit}.item:hover{transform:translateY(-2px);filter:brightness(1.03)}.item:active{transform:translateY(2px);box-shadow:0 1px 0 #d2d9e0}.emoji{display:block;font-size:48px;line-height:1}.item small{display:block;font-weight:800;font-size:11px;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rarity{font-size:10px!important;color:#8a7264}.gold{background:linear-gradient(135deg,#fff8ae,#f6b41d)}.glitter{background:linear-gradient(135deg,#e4c9ff,#79e9ff,#ffb5df);animation:shimmer 2s linear infinite;background-size:200% 200%}@keyframes shimmer{50%{background-position:100% 100%}}.empty{grid-column:1/-1;display:flex;align-items:center;justify-content:center;text-align:center;color:#8b9bab;font-weight:800;font-size:14px;padding:20px}.vs{grid-column:1/-1;text-align:center;font-weight:1000;font-size:18px;color:#9b6846}.actions{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin:18px 0 12px}.action{border:0;border-radius:50%;aspect-ratio:1;color:white;font-size:47px;line-height:1;font-weight:900;box-shadow:inset 0 -7px rgba(0,0,0,.16),0 5px 0 rgba(102,64,39,.3);cursor:pointer;transition:transform .15s}.action:hover{transform:scale(1.05)}.action:active{transform:translateY(3px)}.no{background:var(--red)}.more{background:var(--blue)}.yes{background:var(--green)}.actionlabel{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;text-align:center;font-size:12px;font-weight:900}.inventory{margin-top:16px;background:#fff7df;border-radius:20px;padding:13px;border:3px solid #ffd78d}.inventory h2{margin:0 0 9px;text-align:center;font-size:18px}.inv-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}.selected{outline:4px solid #22b95c;transform:translateY(-2px)!important}.hint{text-align:center;margin:11px 2px 0;font-size:12px;font-weight:700;color:#785e4c}.modal{position:fixed;inset:0;background:rgba(34,20,15,.48);display:none;place-items:center;padding:20px}.modal.show{display:grid}.card{max-width:380px;text-align:center;background:#fff8e9;border-radius:28px;padding:28px 22px;box-shadow:0 15px 30px rgba(0,0,0,.25)}.card h2{margin:0 0 8px;font-size:28px}.card p{font-weight:700;line-height:1.45}.again{border:0;border-radius:16px;background:#20b958;color:#fff;font:inherit;font-weight:900;font-size:18px;padding:13px 22px;cursor:pointer;box-shadow:inset 0 -4px rgba(0,0,0,.15)}
+@media(max-width:470px){body{padding:9px}.board{padding:12px;border-radius:25px;min-height:0}.trade{gap:8px}.side{padding:8px}.offer{gap:7px;min-height:174px}.emoji{font-size:40px}.item small{font-size:10px}.actions{gap:8px}.actionlabel{gap:7px}.action{font-size:37px}.inv-grid{gap:6px}.top{margin-bottom:9px}}
+</style>
+</head>
+<body>
+<main class="app">
+<div class="top"><div class="title">🧸 Squishy Byttebord</div><div class="coins">🪙 <span id="coins">150</span></div></div>
+<section class="board">
+<div class="status" id="status">Vælg legetøj fra din samling</div>
+<div class="trade">
+<div class="side"><h2>🤖 Computerens tilbud</h2><div class="offer" id="cpuOffer"></div></div>
+<div class="side"><h2>🙋 Dit tilbud</h2><div class="offer" id="playerOffer"><div class="empty">Vælg en ting nedenfor</div></div></div>
+</div>
+<div class="actions"><button class="action no" id="reject" aria-label="Afvis handel">×</button><button class="action more" id="more" aria-label="Bed om mere">+</button><button class="action yes" id="accept" aria-label="Accepter handel">✓</button></div>
+<div class="actionlabel"><span>AFVIS</span><span>BED OM MERE</span><span>BYT</span></div>
+<section class="inventory"><h2>Din samling — tryk for at tilbyde</h2><div class="inv-grid" id="inventory"></div></section>
+<p class="hint">Guld-dumpling er ultra-sjælden • Glimmer-dumpling er legendarisk ✨</p>
+</section>
+</main>
+<div class="modal" id="modal"><div class="card"><h2 id="modalTitle">God handel!</h2><p id="modalText"></p><button class="again" id="again">Næste handel</button></div></div>
+<script>
+const toys=[
+ {id:'duck',name:'Gul and',emoji:'🦆',rarity:'Almindelig',value:8},
+ {id:'strawberry',name:'Jordbær',emoji:'🍓',rarity:'Ualmindelig',value:15},
+ {id:'avocado',name:'Avocado',emoji:'🥑',rarity:'Ualmindelig',value:18},
+ {id:'rainbow',name:'Regnbue pop-it',emoji:'🌈',rarity:'Sjælden',value:30},
+ {id:'purple',name:'Lilla squishy',emoji:'🟣',rarity:'Sjælden',value:32},
+ {id:'dumpling',name:'Lille dumpling',emoji:'🥟',rarity:'Almindelig',value:10},
+ {id:'cake',name:'Kage-squishy',emoji:'🍰',rarity:'Sjælden',value:35},
+ {id:'gold',name:'Guld-dumpling',emoji:'🥟',rarity:'Ultra-sjælden',value:120,klass:'gold'},
+ {id:'glitter',name:'Glimmer-dumpling',emoji:'✨',rarity:'Legendarisk',value:200,klass:'glitter'}
+];
+let inventory=['duck','strawberry','avocado','rainbow','dumpling','cake','purple'];
+let offered=[],cpu=[],coins=150;
+const byId=id=>toys.find(t=>t.id===id);
+const itemHTML=(t,clickable=false,selected=false)=>`<button class="item ${t.klass||''} ${selected?'selected':''}" ${clickable?`onclick="toggle('${t.id}')"`:''}><span class="emoji">${t.emoji}</span><small>${t.name}</small><small class="rarity">${t.rarity}</small></button>`;
+function render(){
+ document.getElementById('coins').textContent=coins;
+ const inv=document.getElementById('inventory'); inv.innerHTML=inventory.map(id=>itemHTML(byId(id),true,offered.includes(id))).join('');
+ const po=document.getElementById('playerOffer'); po.innerHTML=offered.length?offered.map(id=>itemHTML(byId(id))).join(''):'<div class="empty">Vælg en ting nedenfor</div>';
+ const co=document.getElementById('cpuOffer'); co.innerHTML=cpu.length?cpu.map(id=>itemHTML(byId(id))).join(''):'<div class="empty">Computeren venter på dit tilbud</div>';
+}
+function toggle(id){ if(offered.includes(id)) offered=offered.filter(x=>x!==id); else offered.push(id); generate(false); render(); }
+function weightedPick(maxValue){const options=toys.filter(t=>t.value<=maxValue && t.id!=='glitter').concat(Math.random()<.03?toys.filter(t=>t.id==='glitter'):[]);return options[Math.floor(Math.random()*options.length)];}
+function generate(extra){
+ if(!offered.length){cpu=[];document.getElementById('status').textContent='Vælg legetøj fra din samling';return}
+ const value=offered.reduce((s,id)=>s+byId(id).value,0); let target=value*(extra?1.25:.83); cpu=[]; let total=0; let tries=0;
+ while(total<target && cpu.length<4 && tries++<30){let t=weightedPick(Math.max(10,target-total+15));if(!t)break;cpu.push(t.id);total+=t.value}
+ document.getElementById('status').textContent=extra?'Computeren har tilføjet mere til sit tilbud!':'Computeren har lavet et tilbud.';
+}
+function modal(title,text){document.getElementById('modalTitle').textContent=title;document.getElementById('modalText').textContent=text;document.getElementById('modal').classList.add('show')}
+document.getElementById('more').onclick=()=>{if(!offered.length){document.getElementById('status').textContent='Tilføj først mindst ét stykke legetøj.';return}generate(true);render()};
+document.getElementById('reject').onclick=()=>{offered=[];cpu=[];document.getElementById('status').textContent='Handlen blev afvist. Vælg et nyt tilbud!';render()};
+document.getElementById('accept').onclick=()=>{if(!offered.length||!cpu.length){document.getElementById('status').textContent='Der skal være et tilbud på begge sider.';return} const give=offered.reduce((s,id)=>s+byId(id).value,0),get=cpu.reduce((s,id)=>s+byId(id).value,0); inventory=inventory.filter(id=>!offered.includes(id));inventory.push(...cpu);coins+=Math.max(3,Math.round((get-give+20)/3)); modal(get>=give?'God handel! 🎉':'Handel gennemført! 🤝',`Du modtog ${cpu.map(id=>byId(id).name).join(', ')}. Din møntsaldo er nu ${coins}.`)};
+document.getElementById('again').onclick=()=>{offered=[];cpu=[];document.getElementById('modal').classList.remove('show');document.getElementById('status').textContent='Vælg legetøj fra din samling';render()};
+render();
+</script>
+</body></html>
